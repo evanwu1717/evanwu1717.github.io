@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evan Wu – Mechanical Engineer</title>
+<meta name="description" content="Portfolio of a UC Berkeley mechanical engineering student applying first principles to automotive, product design and energy systems.">
+<meta property="og:title" content="Evan Wu – Mechanical Engineer">
+<meta name="theme-color" content="#F8F9FA">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%2790%27 font-size=%2790%27>⚙️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens (edit colours here) ---------- */
+:root{
+  --bg:#F8F9FA; --ink:#1A1A1A; --mute:#5C636A; --line:#CBD0D5; --card:#FFFFFF;
+  --accent:#FF5500; --on-accent:#1A1A1A; --grid:rgba(26,26,26,.055);
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--ink:#ECEDEE;--mute:#9AA1A8;--line:#33383D;--card:#1A1D20;--accent:#FF6A21;--grid:rgba(255,255,255,.05);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--ink:#ECEDEE;--mute:#9AA1A8;--line:#33383D;--card:#1A1D20;--accent:#FF6A21;--grid:rgba(255,255,255,.05);color-scheme:dark}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
+body{margin:0;font:400 16px/1.6 var(--sans);color:var(--ink);background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono,.metrics,.tag,.meta,h4,.specs{font-family:var(--mono)}
+h2{margin:0;font-size:1.6rem;letter-spacing:-.01em;line-height:1.25}
+.btn{display:inline-flex;align-items:center;font:500 13px var(--mono);padding:10px 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{padding:7px 12px}
+.view{padding:56px 0 72px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line)}
+.lede{color:var(--mute);max-width:46em;margin:0 0 28px}
+
+/* ---------- Header ---------- */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--ink)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 24px;padding:12px 20px}
+.brand{text-decoration:none;line-height:1.2}
+.brand b{display:block;font-weight:700;letter-spacing:-.01em}
+.brand span{font:400 12px var(--mono);color:var(--mute)}
+nav{display:flex;align-items:center;gap:22px;font-size:14px}
+nav a:not(.btn){text-decoration:none;border-bottom:2px solid transparent;padding:3px 0}
+nav a:not(.btn):hover,nav a[aria-current]{border-color:var(--accent)}
+@media (max-width:760px){nav{width:100%;gap:16px;overflow-x:auto;padding-bottom:4px}nav>*{flex:none}}
+
+/* ---------- Home: hero with ASCII gear, ticker, tiles, call to action ---------- */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:min(78vh,640px)}
+.hero h1{font-size:clamp(2.6rem,7vw,4.6rem);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 12px}
+.hero .sub{font:500 15px var(--mono);margin:0 0 20px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.hint{font:400 12px var(--mono);color:var(--mute)}
+#gear{margin:0;justify-self:center;font:500 clamp(7px,2vw,10px)/1 var(--mono);color:var(--ink);white-space:pre;user-select:none}
+@media (max-width:760px){.hero{grid-template-columns:1fr;min-height:0;gap:28px}}
+.ticker{overflow:hidden;border-block:1px solid var(--ink);background:var(--card);margin:8px 0 64px}
+.track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+.track span{display:flex;align-items:center;gap:28px;padding:14px 0 14px 28px;font:500 13px var(--mono);white-space:nowrap}
+.track span::after{content:"";width:6px;height:6px;background:var(--accent)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.track{animation:none;flex-wrap:wrap;width:auto}}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:760px){.tiles{grid-template-columns:1fr}}
+.tile{position:relative;display:block;min-height:200px;padding:28px 24px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.tile::before,.card::before{content:"";position:absolute;top:-1px;left:-1px;width:18px;height:18px;border-top:3px solid var(--accent);border-left:3px solid var(--accent)}
+.tile:hover,.card:hover,.card:focus-within{border-color:var(--ink)}
+.tile h3{margin:0 0 8px;font-size:1.8rem;letter-spacing:-.02em}
+.tile p{margin:0 0 20px;color:var(--mute);max-width:30em}
+
+/* ---------- Projects ---------- */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line)}
+.thumb{aspect-ratio:5/3;border-bottom:1px solid var(--line);color:var(--mute);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
+.thumb svg{display:block;width:100%;height:100%}
+.pic{display:block;position:relative;overflow:hidden;width:100%;height:100%;background:#E6E8EA}
+.pic::before{content:"";position:absolute;inset:-24px;background:var(--img) center/cover;filter:blur(22px)}  /* blurred copy of the picture fills the empty space, so any aspect ratio looks intentional */
+.pic img{position:relative;display:block;width:100%;height:100%;padding:8px;object-fit:contain}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.gallery figure{margin:0;background:var(--card)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2px;height:100%;background:var(--line)}
+.gallery .pic{height:340px}
+.gallery figcaption{padding:8px 12px;font:400 12px var(--mono);color:var(--mute)}
+.card-body{display:flex;flex-direction:column;gap:10px;flex:1;padding:18px 20px 20px}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.card h3{margin:0;font-size:1.2rem;line-height:1.3}
+.open{background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.open::after{content:"";position:absolute;inset:0}  /* stretched button: whole card is clickable */
+.open:focus-visible{outline:none}
+.open:focus-visible::after{outline:2px solid var(--accent);outline-offset:3px}
+.role{margin:0;color:var(--mute);font-size:14px}
+.metrics{list-style:none;margin:4px 0;padding:0;display:grid;gap:6px;font-size:13px;font-weight:500}
+.metrics li{padding-left:12px;border-left:3px solid var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:11px;padding:3px 8px;border:1px solid var(--line);color:var(--mute)}
+
+/* ---------- Industry timeline ---------- */
+.job{display:grid;grid-template-columns:170px 1fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job time{font:400 13px var(--mono);color:var(--mute)}
+.job h3{margin:0;font-size:1.2rem}
+.job ul{margin:10px 0 0;padding-left:1.1em;display:grid;gap:4px;font-size:15px}
+.acts{margin-top:56px}
+@media (max-width:640px){.job{grid-template-columns:1fr}}
+
+/* ---------- About: bio, title block, skills matrix ---------- */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;margin-bottom:56px}
+@media (max-width:760px){.about{grid-template-columns:1fr;gap:28px}}
+.about p{margin:0 0 16px;max-width:42em}
+.titleblock{margin:0;border:1px solid var(--ink);background:var(--card);font:400 13px var(--mono);align-self:start}
+.titleblock div{display:grid;grid-template-columns:104px 1fr;border-bottom:1px solid var(--line)}
+.titleblock div:last-child{border:0}
+.titleblock dt,.titleblock dd{margin:0;padding:10px 12px}
+.titleblock dt{color:var(--mute);border-right:1px solid var(--line)}
+.titleblock dd{font-weight:500}
+.dot{display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:8px}
+.skills{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}  /* 1px gap on a line-coloured box draws the row borders */
+.skill-row{display:grid;grid-template-columns:220px 1fr;background:var(--card)}
+.skill-row h3{margin:0;padding:18px 20px;font:500 13px var(--mono);border-right:1px solid var(--line)}
+.skill-row .tags{margin:0;padding:16px 20px;align-content:flex-start}
+.skill-row .tag{font-size:12px;color:var(--ink)}
+@media (max-width:640px){.skill-row{grid-template-columns:1fr}.skill-row h3{border-right:0;border-bottom:1px solid var(--line);padding:14px 20px}}
+/* ---------- Contact + footer ---------- */
+.clinks{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px;font:500 14px var(--mono)}
+footer{border-top:1px solid var(--ink);padding:48px 0 56px;background:var(--bg)}
+.big{font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-.03em;margin-bottom:32px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.cols h3{margin:0 0 12px;font:500 13px var(--mono);color:var(--mute)}
+.cols ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.cols a{text-decoration:none;border-bottom:1px solid var(--line)}
+.cols a:hover{border-color:var(--accent)}
+.copyright{margin:32px 0 0;font:400 12px var(--mono);color:var(--mute)}
+
+/* ---------- Case-study modal (native <dialog>: focus trap, Esc, focus return built in) ---------- */
+dialog{width:min(860px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:0;overflow:auto;border:1px solid var(--ink);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,14,.6)}
+.m-head{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--mute)}
+dialog .thumb{aspect-ratio:2/1}
+.m-body{display:grid;gap:20px;padding:24px 20px 28px}
+.m-body h2{font-size:1.6rem}
+.m-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px}
+@media (max-width:700px){.m-cols{grid-template-columns:1fr}}
+h4{margin:20px 0 8px;font-size:13px;font-weight:500;color:var(--mute)}
+h4:first-child{margin-top:0}
+.m-cols p,.m-cols ol{margin:0;font-size:15px}
+.m-cols ol{padding-left:1.2em;display:grid;gap:6px}
+.m-cols .metrics{margin-top:12px}
+.specs{display:grid;grid-template-columns:auto 1fr;font-size:13px;margin:0;border-top:1px solid var(--line)}
+.specs dt,.specs dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+.specs dt{color:var(--mute);padding-right:16px}
+.specs dd{text-align:right;font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- ===== Header: each nav link switches the visible "page" (view) via the URL hash ===== -->
+<header class="site-header"><div class="bar">
+  <a class="brand" href="#home"><b>Evan Wu.</b><span>Mechanical Engineer</span></a>
+  <nav aria-label="Primary">
+    <a href="#home" data-nav="home">Home</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <a href="#industry" data-nav="industry">Industry</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <!-- Resume PDF: opens in a new tab so visitors can read or save it. When hosting, keep Evan_Wu_Resume.pdf next to index.html -->
+    <a class="btn sm" href="Evan_Wu_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  </nav>
+</div></header>
+
+<main>
+  <!-- ===== Home ===== -->
+  <section class="view" data-view="home"><div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Evan Wu</h1>
+        <p class="sub">Mechanical Engineering at UC Berkeley</p>
+        <p class="lede">I start from the physics and work toward the part, so forces, energy flows and heat are settled before the geometry is. If I can’t explain a design from first principles, I don’t trust it yet.</p>
+        <p class="sub">Interests: automotive, product design, energy, aerospace, semiconductors, robotics</p>
+        <div class="cta"><a class="btn primary" href="#projects">View projects</a><span class="hint">Scroll for more</span></div>
+      </div>
+      <pre id="gear" aria-hidden="true"></pre>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+  <div class="wrap">
+    <div class="sec-head"><h2>Work</h2></div>
+    <div class="tiles">
+      <a class="tile" href="#projects"><h3>Projects</h3><p>Six case studies across vehicle brakes, product design, electronics and materials testing.</p><span class="btn sm">View projects</span></a>
+      <a class="tile" href="#industry"><h3>Industry</h3><p>Internships and team experience outside the classroom.</p><span class="btn sm">View experience</span></a>
+    </div>
+  </div></section>
+
+  <!-- ===== Projects (cards come from PROJECTS below) ===== -->
+  <section class="view" data-view="projects" hidden><div class="wrap">
+    <div class="sec-head"><h2>Projects</h2></div>
+    <p class="lede">Select a project to read the full case study.</p>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <!-- ===== Industry (entries come from JOBS and ACTIVITIES below) ===== -->
+  <section class="view" data-view="industry" hidden><div class="wrap">
+    <div class="sec-head"><h2>Industry</h2></div>
+    <div id="jobs"></div>
+    <div class="sec-head acts"><h2>Relevant activities and leadership</h2></div>
+    <div id="activities"></div>
+  </div></section>
+
+  <!-- ===== About: bio, title block, skills matrix ===== -->
+  <section class="view" data-view="about" hidden><div class="wrap">
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about">
+      <div>
+        <p>I’m a fourth-year mechanical engineering student at UC Berkeley. I apply first principles to engineering problems, starting with the forces, energy flows and constraints in a system before I draw anything. My interests span automotive, product design, energy, aerospace, semiconductors and robotics.</p>
+        <p>That approach runs through my work so far: stress, fatigue and damage tolerance analysis on the KC-46 program at Boeing, an injection-molded casing for a micro-GPS tracker at eNano Technologies, and the complete Gen XI brakes system for the UC Berkeley Solar Vehicle Team, which I led. I also researched hydrogels for biomimetic motion at the Morphing Matter Laboratory.</p>
+      </div>
+      <dl class="titleblock">
+        <div><dt>School</dt><dd>UC Berkeley, B.S. Mechanical Engineering</dd></div>
+        <div><dt>Interests</dt><dd>Automotive, product design, energy, aerospace, semiconductors, robotics</dd></div>
+        <div><dt>Year</dt><dd>Fourth-year undergraduate</dd></div>
+        <div><dt>Status</dt><dd><span class="dot"></span>Open to new-grad roles and internships</dd></div>
+      </dl>
+    </div>
+    <div class="sec-head"><h2>Technical skills</h2></div>
+    <div class="skills" id="skillGrid"></div>
+  </div></section>
+
+  <!-- ===== Contact ===== -->
+  <section class="view" data-view="contact" hidden><div class="wrap">
+    <div class="sec-head"><h2>Let’s chat</h2></div>
+    <p class="lede">Email is the fastest way to reach me. I’m happy to talk about roles, projects, or a problem you’re working on.</p>
+    <button class="btn primary copy" type="button" aria-live="polite">Copy email: <span class="lbl"></span></button>
+    <ul class="clinks">
+      <li><a href="https://www.linkedin.com/in/evanwu04/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul>
+  </div></section>
+</main>
+
+<!-- ===== Footer (shared by every view) ===== -->
+<footer><div class="wrap">
+  <h2 class="big">Let’s bring a design to life.</h2>
+  <div class="cols">
+    <div><h3>Site</h3><ul>
+      <li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#industry">Industry</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div><h3>Elsewhere</h3><ul>
+      <li><a href="https://www.linkedin.com/in/evanwu04/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    </ul></div>
+    <div><h3>Email</h3><button class="btn primary copy" type="button" aria-live="polite">Copy email: <span class="lbl"></span></button></div>
+  </div>
+  <p class="copyright">© <span id="yr"></span> Evan Wu</p>
+</div></footer>
+
+<dialog id="modal"></dialog>
+
+<script>
+/* ===== Content: edit these and the site updates ===== */
+const EMAIL = 'evanwu1717@berkeley.edu';
+const NAME = 'Evan Wu';
+const TICKER = ['Mechanical design','First principles','Vehicle dynamics','Heat transfer','FEA','CAD','Product design','Energy systems','Prototyping','Testing','Data analysis'];
+
+/* All projects below are your real work. Edit or reorder them here; SHAPES must stay in the same order. */
+const PROJECTS = [
+  { title:'Caliper Mount', org:'CalSol, UC Berkeley Solar Vehicle Racing Team', role:'Brakes Lead', timeline:'May 2025 – May 2026',
+    metrics:['All load cases passed at a factor of safety of 1.7','Ready to manufacture on a CNC mill'],
+    software:['SolidWorks','ANSYS Mechanical','Python'],
+    skills:['First principles','Hand calculations','3D design','FEA','Analysis','Design for manufacturing'],
+    images:[
+      {src:'caliper-mount.png', alt:'CAD model of the caliper mount, a bent bracket with mounting holes', caption:'Caliper mount, CAD model'},
+      {src:'caliper-assembly.png', alt:'CAD assembly showing the upright, caliper mount, caliper and rotor', caption:'Assembly with the upright, caliper and rotor'}],
+    overview:'I designed a mount that attaches a floating, single-piston caliper to the upright so the caliper stays in one location.',
+    approach:['Collaborated with the chassis and suspension teams to define the brakes geometry.','Applied first principles to define the load cases, then hand-calculated them using theoretical cantilever beam models.','Designed the geometry in SolidWorks.','Validated the load cases in ANSYS Mechanical against the hand calculations.'],
+    outcome:'The caliper mount passed all load cases at a factor of safety (FOS) of 1.7 and is ready to manufacture on a CNC mill.' },
+  { title:'Front Brake Rotor', org:'CalSol, UC Berkeley Solar Vehicle Racing Team', role:'Brakes Lead', timeline:'May 2025 – May 2026',
+    metrics:['All load cases passed at a factor of safety of 1.3','All thermal simulations passed at a factor of safety of 1.2'],
+    software:['Python','SolidWorks','ANSYS Mechanical','ANSYS Fluent'],
+    skills:['Programming','3D design','FEA','Thermal analysis','CFD'],
+    images:[
+      {src:'rotor-thermal.png', alt:'SolidWorks thermal simulation of the front brake rotor, showing temperature in Kelvin across the disc', caption:'Thermal simulation of the rotor, temperature in Kelvin'}],
+    overview:'I designed the rotor that attaches to the wheel so the caliper can clamp it and slow the vehicle.',
+    approach:['Ran material trade studies on candidate rotor materials, weighing heat transfer coefficients, stiffness and yield strength.','Applied first principles using the equations of conduction, convection and static analysis.','Collaborated with the suspension and shell teams so the geometry would not interfere with their parts.','Defined failure as warping of the rotor from high temperatures and shearing off of the mounts.'],
+    outcome:'The front rotor passed all load cases at a factor of safety (FOS) of 1.3 and all thermal simulations at an FOS of 1.2, and is ready to manufacture by waterjet.' },
+  { title:'Micro-GPS Tracker Enclosure', org:'eNano Technologies', role:'Mechanical Engineering Intern', timeline:'Summer 2025',
+    metrics:['13 mm wide enclosure housing the PCB and battery','Designed for a Form 3 printer'],
+    software:['Onshape','ANSYS Mechanical'],
+    skills:['First principles','Hand calculations','3D design','FEA','Analysis','Design for manufacturing'],
+    images:[
+      {src:'gps-enclosure.png', alt:'CAD model of the micro-GPS tracker enclosure, a low dome with flat facets', caption:'Enclosure, CAD model'}],
+    overview:'I designed enclosures for a micro-GPS tracker that protect critical electronics such as the PCB and battery.',
+    approach:['Worked with the electrical engineers to design around the PCB geometry, minimizing excess material and keeping mechanical parts clear of the electronics.','Applied first principles with static stress analysis.','Defined failure as the casing deflecting into the electronics, or fracturing.'],
+    outcome:'I rapidly prototyped numerous iterations and tested them physically against the design goals. The final design is made for a Form 3 printer and is a 13 mm wide enclosure that successfully houses the electronics.' },
+  { title:'Modular Caster Wheel', org:'ENGIN 29, Manufacturing and Design Communication', role:'Engineer', timeline:'Spring 2025',
+    metrics:['Two versions: stools and chairs, box corners','GD&T drawings reviewed by the professor'],
+    software:['Fusion 360','ANSYS Mechanical'],
+    skills:['First principles','Hand calculations','3D design','FEA','Analysis','Design for manufacturing','Design for assembly'],
+    split:true,
+    images:[
+      {src:'caster-stool.png', alt:'CAD model of the modular caster wheel version that clamps onto a round stool or chair leg', caption:'Version for stools and chairs'},
+      {src:'caster-corner.png', alt:'CAD model of the modular caster wheel version that mounts to the corner of a box', caption:'Version for box corners'}],
+    overview:'I designed and iterated a modular caster wheel that gives stationary items such as boxes and stools wheels, making them mobile.',
+    approach:['Ran material trade studies on 3D-printable filaments to find which had the structural properties to carry heavy furniture.','Applied first principles of buckling stress and compressive loads to sanity-check the FEA.','Applied tolerance analysis and geometric fits for design for assembly.'],
+    outcome:'I prototyped two versions: one for stools and chairs, and one for sharp corners such as boxes and rectangular prisms. The design passed all potential loads, with documentation of how heavy a piece of furniture it can carry, and I applied GD&T to the mechanical drawings, which the professor reviewed.' },
+  { title:'SafeSeat', org:'ME 100, Electronics and Internet of Things', role:'Engineer', timeline:'Spring 2025',
+    metrics:['Blind, LED and sound responses triggered by three sensors','Earned an A for novelty and application of electronics'],
+    software:['PTC Creo','MicroPython'],
+    skills:['Sensor integration','Embedded programming','Mechanical design','Wireless communication'],
+    images:[
+      {src:'safeseat.jpg', alt:'Three people in a car holding the breadboard circuits built for the SafeSeat project', caption:'The SafeSeat circuits in a car'}],
+    overview:'I designed a system of microcontrollers with a UV sensor, a sound sensor and an ultrasonic sensor that responds automatically to distracted driving, specifically with infants in the rear seat.',
+    approach:['Researched the causes of distracted driving and how much danger a baby in the rear seat adds.','Drew diagrams of the microcontroller system to check its integration and functionality.','Used MicroPython to send signals and enable communication between the ESP microcontrollers.','Designed mechanical components such as the spools for the car blinds.'],
+    outcome:'The system draws the blinds when UV exposure is high, lights LEDs when the volume is too high, and sounds an alert when the baby is out of the seat. The project earned an A for its novelty and its application of electronics fundamentals.' },
+  { title:'Tensile Evaluation of 3D-Printed Filaments', org:'ME 103, Experimentation and Measurements', role:'Researcher', timeline:'Spring 2026',
+    metrics:['PLA elongation at fracture fell from 18.0% to 8.59%','60 specimens across 15 conditions'],
+    software:['Overleaf','Instron','MATLAB','Bambu Studio'],
+    skills:['Statistical analysis','Uncertainty analysis','3D printing','Experimentation','Validation'],
+    images:[
+      {src:'tensile-petg.png', alt:'Combined stress-strain curves for PETG specimens printed at five internal print speeds from 50 to 800 mm/s', caption:'PETG stress-strain curves at five print speeds'}],
+    overview:'Print speed is the simplest way to shorten an FDM print, but it can change how a part behaves under load without changing how it looks. In a team of four, we measured how internal print speed (50 to 800 mm/s) affects the tensile strength and ductility of PLA, PETG and ASA printed on a Bambu P1S.',
+    approach:['Designed a full factorial experiment: five internal print speeds by three filaments, with four ASTM D638 dog bones per condition (60 specimens) and every other slicer setting held fixed.','Confirmed the Instron 5500 had enough range and resolution, calibrated its load cell against five known loads, and measured every specimen with calipers.','Tested all specimens in tension at 6 mm/min over three days while logging ambient conditions.','Corrected the force data with the calibration fit, converted it to stress and strain using each specimen’s measured cross-section, and propagated measurement uncertainty.','Ran a two-way ANOVA, two-sample t-tests and linear regression at a 5% significance level.'],
+    outcome:'Material choice significantly affected both ultimate tensile strength and ductility, while print speed alone did not, and a significant interaction showed that the effect of speed depends on the material. PLA’s elongation at fracture dropped from 18.0% at 50 mm/s to 8.59% at 800 mm/s (p = 0.0002), while ASA and PETG showed no significant change. We concluded that faster printing is usable but needs material-specific limits, and we listed the weaknesses of our own study, including an uncalibrated crosshead encoder, unmeasured nozzle speed and only four replicates per condition.' },
+
+
+];
+
+/* Your real experience: edit JOBS and ACTIVITIES below. */
+const JOBS = [
+  { dates:'May 2026 – Aug 2026', location:'Tukwila, WA', company:'The Boeing Company', role:'Structural Analysis Engineering Intern',
+    points:['Maintained aircraft life cycles of 50,000 flight cycles by performing stress, fatigue, and damage tolerance analysis using Abaqus CAE and hand calculations on 10+ part defects, including misaligned holes, wide tolerance ranges, and unintended fuselage gaps, for the KC-46 Tanker Program.','Performed data analysis using SQL to evaluate the effects of military usage patterns such as sharp altitude changes and high landing cycles on aircraft damage, ensuring it follows the expected 50,000 flight cycle lifetime.','Collaborated with a 3-person software development team to translate structural analysis findings into actionable software tools, reducing manual data processing time by 30% for a fleet of 100+ KC-46s and E-7s.','Engineered a prototype for an aviation privacy screen using CATIA V5 at the 3-day BCA Intern Design-a-thon, then utilized Abaqus CAE to simulate a 50-lb lateral force to ensure structural stability during in-flight turbulence.'] },
+  { dates:'Jun 2025 – Dec 2025', location:'Berkeley, CA', company:'eNano Technologies', role:'Mechanical Engineering Intern',
+    points:['Spearheaded the design, analysis, and rapid prototyping of the eNano Tag casing, finalizing an injection-molded design and enabling the micro-GPS tracker to withstand 200 lbs of applied force.','Collaborated with the hardware and software engineering teams to resolve packaging constraints, ensuring the casing met the strict PCB and battery requirements.','Simulated static forces on the eNano Tag using ANSYS Mechanical to validate structural integrity, achieving a FOS of 1.3 and a maximum displacement of 0.1 mm to protect internal electronic components.'] },
+  { dates:'Jan 2024 – May 2026', location:'Berkeley, CA', company:'UC Berkeley Solar Vehicle Team', role:'Brakes Lead',
+    points:['Led a 3-person team through the design, analysis, and manufacturing of the complete Gen XI brakes system, re-engineering the architecture to accommodate the shift from a 4-wheel to a 3-wheel solar vehicle platform.','Developed a Python-based model to determine front weight transfer and front/rear lockup forces to achieve a target deceleration of 0.75g, surpassing the 0.5g race regulation.','Designed custom rotors and caliper mounts in SolidWorks, using FEA to validate structural integrity against a 1,500 N frictional clamping force.','Performed CFD thermal simulations in ANSYS Fluent to model heat dissipation for peak rotor temperatures of 900 °F, modifying cooling geometry to achieve a 1.2 thermal FOS under critical-braking scenarios.'] }
+];
+
+const ACTIVITIES = [
+  { dates:'Mar 2025 – Dec 2025', location:'', company:'Morphing Matter Laboratory', role:'Research Engineer Intern',
+    points:['Designed, fabricated, and tested various hydrogel formulations to explore biomimetic motion, with the long-term goal of replicating jellyfish-like movement in response to heat.','Investigated key mechanical properties, including water diffusion, expansion and shrinkage rates, and material rigidity, to optimize hydrogel performance.'] }
+];
+
+const SKILLS = [
+  ['Design',['SolidWorks','PTC Creo','Fusion','AutoCAD','CATIA V5','Onshape','GD&T','DFMA']],
+  ['Analysis',['Hand calculations','FEA','CFD','ANSYS Mechanical','ANSYS Fluent','Abaqus CAE','MSC Nastran','Apex','Patran','SimScale']],
+  ['Manufacturing',['CNC mill','Lathe','3D printing','Rapid prototyping']],
+  ['Programming languages',['MATLAB','Python','JavaScript']]
+];
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ===== Hero: a gear drawn in text. Each character cell is ~0.6 wide by 1 tall, so x is scaled by 0.6 ===== */
+const GW = 60, GH = 36, TEETH = 12, HOLES = 6;
+function inGear(x, y, t) {
+  const r = Math.hypot(x, y), a = Math.atan2(y, x) - t;
+  if (r < 3.5) return false;                                      // centre bore
+  if (r > (Math.sin(TEETH * a) > 0.15 ? 15.5 : 13)) return false; // rim and teeth
+  for (let k = 0; k < HOLES; k++) {                               // lightening holes
+    const b = t + k * 2 * Math.PI / HOLES;
+    if (Math.hypot(x - 8.2 * Math.cos(b), y - 8.2 * Math.sin(b)) < 2.4) return false;
+  }
+  return true;
+}
+function drawGear(t) {
+  let s = '';
+  for (let j = 0; j < GH; j++) {
+    for (let i = 0; i < GW; i++) {
+      const x = (i - GW / 2) * .6, y = j - GH / 2;
+      if (!inGear(x, y, t)) { s += ' '; continue; }
+      const edge = !inGear(x + .6, y, t) || !inGear(x - .6, y, t) || !inGear(x, y + 1, t) || !inGear(x, y - 1, t);
+      s += edge ? '#' : ':';
+    }
+    s += '\n';
+  }
+  $('#gear').textContent = s;
+}
+drawGear(0);
+
+/* Rotate slowly, only while Home is visible, and not at all if the visitor prefers reduced motion */
+let current = 'home', last = 0;
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  const tick = ms => {
+    if (current === 'home' && !document.hidden && ms - last > 60) { drawGear(ms / 3000); last = ms; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ===== Ticker: list duplicated so the -50% scroll loops seamlessly ===== */
+const items = TICKER.map(t => `<span>${t}</span>`).join('');
+$('#track').innerHTML = items + items;
+
+/* ===== Project pictures: add images:[{src, alt, caption}] to a project to show real photos or renders. Without it, a placeholder drawing from SHAPES is used. Add split:true to show the first two pictures side by side on the card ===== */
+const SHAPES = [
+  '<path d="M90 60h60v80h160v40H90z"/><circle cx="120" cy="90" r="9"/><circle cx="120" cy="140" r="9"/><rect x="230" y="145" width="56" height="18" rx="9"/>',
+  '<circle cx="200" cy="120" r="70"/><circle cx="200" cy="120" r="44"/><circle cx="200" cy="120" r="22"/><circle cx="233" cy="120" r="5"/><circle cx="167" cy="120" r="5"/><circle cx="200" cy="153" r="5"/><circle cx="200" cy="87" r="5"/>',
+  '<rect x="100" y="70" width="200" height="100" rx="22"/><rect x="118" y="88" width="110" height="64" rx="6"/><circle cx="262" cy="120" r="20"/>',
+  '<circle cx="200" cy="150" r="50"/><circle cx="200" cy="150" r="10"/><path d="M158 112V62h84v50M200 62V40"/>',
+  '<path d="M110 60h40v90h100v30H110z"/><path d="M280 100a24 24 0 0 1 0 40M300 85a44 44 0 0 1 0 70"/>',
+  '<path d="M60 90H130C150 90 160 105 175 105H225C240 105 250 90 270 90H340V150H270C250 150 240 135 225 135H175C160 135 150 150 130 150H60Z"/><path d="M60 175H340M60 168V182M340 168V182"/>',
+];
+const svgThumb = i => `<svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder drawing for ${PROJECTS[i].title}">
+  <g fill="none" stroke="currentColor" stroke-width="1.5">${SHAPES[i]}</g>
+  <path d="M20 120h360M200 24v192" stroke="var(--accent)" stroke-width="1" stroke-dasharray="8 4 2 4" fill="none"/>
+  <text x="16" y="212" font-family="JetBrains Mono,monospace" font-size="10" fill="currentColor">[ placeholder: replace with render or photo ]</text></svg>`;
+const pic = g => `<span class="pic" style="--img:url('${g.src}')"><img src="${g.src}" alt="${g.alt}"></span>`;
+const thumb = i => { const p = PROJECTS[i], im = p.images; return !im ? svgThumb(i) : p.split ? `<div class="split">${im.slice(0, 2).map(pic).join('')}</div>` : pic(im[0]); };
+const gallery = i => { const im = PROJECTS[i].images; return im
+  ? `<div class="gallery">${im.map(g => `<figure>${pic(g)}<figcaption>${g.caption}</figcaption></figure>`).join('')}</div>`
+  : `<div class="thumb">${thumb(i)}</div>`; };
+const metricList = p => `<ul class="metrics">${p.metrics.map(m => `<li>${m}</li>`).join('')}</ul>`;
+const tagList = list => `<div class="tags">${list.map(t => `<span class="tag">${t}</span>`).join('')}</div>`;
+
+/* ===== Render projects, industry and skills ===== */
+$('#grid').innerHTML = PROJECTS.map((p, i) => `
+  <article class="card">
+    <div class="thumb">${thumb(i)}</div>
+    <div class="card-body">
+      <div class="meta"><span>DWG-0${i + 1}</span><span>${p.timeline}</span></div>
+      <h3><button class="open" type="button" data-i="${i}" aria-haspopup="dialog">${p.title}</button></h3>
+      <p class="role">${p.role}, ${p.org}</p>${metricList(p)}${tagList(p.software)}
+    </div>
+  </article>`).join('');
+
+const jobHTML = j => `
+  <article class="job"><time>${j.dates}${j.location ? '<br>' + j.location : ''}</time>
+    <div><h3>${j.company}</h3><p class="role">${j.role}</p><ul>${j.points.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  </article>`;
+$('#jobs').innerHTML = JOBS.map(jobHTML).join('');
+$('#activities').innerHTML = ACTIVITIES.map(jobHTML).join('');
+
+$('#skillGrid').innerHTML = SKILLS.map(([cat, list]) => `<div class="skill-row"><h3>${cat}</h3>${tagList(list)}</div>`).join('');
+
+/* ===== Case-study modal ===== */
+const dlg = $('#modal');
+function openModal(i) {
+  const p = PROJECTS[i];
+  dlg.innerHTML = `
+    <div class="m-head"><span>DWG-0${i + 1}, ${p.timeline}</span><button class="btn sm" type="button" data-close>Close</button></div>
+    ${gallery(i)}
+    <div class="m-body">
+      <div><h2 id="m-title">${p.title}</h2></div>
+      <div class="m-cols">
+        <div><h4>Overview</h4><p>${p.overview}</p><h4>Approach</h4><ol>${p.approach.map(a => `<li>${a}</li>`).join('')}</ol><h4>Outcome</h4><p>${p.outcome}</p>${metricList(p)}</div>
+        <div><h4>Details</h4><dl class="specs"><dt>Organization</dt><dd>${p.org}</dd><dt>Role</dt><dd>${p.role}</dd><dt>Timeline</dt><dd>${p.timeline}</dd></dl><h4>Software</h4>${tagList(p.software)}<h4>Skills</h4>${tagList(p.skills)}</div>
+      </div>
+    </div>`;
+  dlg.setAttribute('aria-labelledby', 'm-title');
+  dlg.showModal();
+  dlg.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+}
+$('#grid').addEventListener('click', e => { const b = e.target.closest('.open'); if (b) openModal(+b.dataset.i); });
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
+dlg.addEventListener('close', () => { document.body.style.overflow = ''; });
+
+/* ===== Router: show the view named in the URL hash (#home, #projects, ...) ===== */
+const VIEWS = ['home', 'projects', 'industry', 'about', 'contact'];
+function route() {
+  const h = location.hash.slice(1);
+  current = VIEWS.includes(h) ? h : 'home';
+  $$('.view').forEach(v => { v.hidden = v.dataset.view !== current; });
+  $$('[data-nav]').forEach(a => a.dataset.nav === current ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = current === 'home' ? NAME + ' – Mechanical Engineer' : current[0].toUpperCase() + current.slice(1) + ' – ' + NAME;
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+route();
+
+/* ===== Copy email: Clipboard API first, execCommand fallback for restricted contexts ===== */
+$$('.copy').forEach(btn => {
+  const lbl = $('.lbl', btn);
+  lbl.textContent = EMAIL;
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(EMAIL); ok = true; }
+    catch (_) {
+      const t = document.createElement('textarea');
+      t.value = EMAIL; t.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (_) {}
+      t.remove();
+    }
+    lbl.textContent = ok ? 'Copied' : 'Select and copy: ' + EMAIL;
+    setTimeout(() => { lbl.textContent = EMAIL; }, 2000);
+  });
+});
+
+$('#yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
